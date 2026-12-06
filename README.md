@@ -49,6 +49,8 @@ npm run build
 
 [netlify.toml](netlify.toml) 中的构建命令为 `npm run build`，发布目录为 `dist`。
 
+正式站已连接 GitHub。推送到 `main` 后，Netlify 会自动构建并发布到 [funshiki.spyccb.top](https://funshiki.spyccb.top/)。
+
 ```powershell
 npm run netlify:build
 npm run netlify:dev
