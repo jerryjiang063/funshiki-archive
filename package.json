@@ -1,0 +1,17 @@
+{
+  "name": "funshiki-archive",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "import": "node scripts/import.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "netlify:dev": "npm run build && npx --yes netlify-cli@27.23.0 dev --offline",
+    "netlify:build": "npx --yes netlify-cli@27.23.0 build --offline",
+    "netlify:deploy": "npm run build && npx --yes netlify-cli@27.23.0 deploy --prod --no-build"
+  }
+}

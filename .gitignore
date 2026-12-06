@@ -1,0 +1,8 @@
+/dist/
+/.dist-*/
+/.netlify/
+/.playwright/
+/.playwright-cli/
+/output/
+/node_modules/
+/photos/
