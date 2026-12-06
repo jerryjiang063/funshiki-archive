@@ -18,6 +18,7 @@
     Permissions-Policy = "autoplay=(), camera=(), microphone=()"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Content-Type-Options = "nosniff"
+    Content-Security-Policy = "script-src 'self'; worker-src 'self'"
 
 [[headers]]
   for = "/data/*"
