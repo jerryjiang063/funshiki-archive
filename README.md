@@ -6,7 +6,6 @@
 
 ## 待改进
 
-- **社区纠错与管理员审核系统**。支持读者按录播和时间戳提交文稿纠错，由管理员核对原视频与上下文后审核发布。
 - **增加语料和更多直播内容**。持续整理和复核更多直播录播，逐步扩大全文搜索与文稿下载的覆盖范围。
 
 本项目独立于转录项目 FunshikiModel。构建使用 Node.js 和本项目的 `corpus/` 快照。在浏览器中，搜索使用 Web Worker 和预构建索引。播放器按需向 Bilibili 加载。网站可部署为纯静态文件。
@@ -44,6 +43,32 @@ npm run build
 默认每页 20 条。完整短语、主要关键词和部分词分别标注。短语中的通用字正常参与匹配。匹配可忽略标点、空白及拉丁字母大小写，显示保留成稿原文。相隔 12 秒以内且同章节、同发言归属的邻接段落支持跨段字面匹配。一个段落内重复出现关键词合并为一条。查询可以按录播、日期和视频时间缩小范围。超过 20,000 个匹配段落时，页面会要求缩小范围。
 
 构建将索引按字符数和散列值分片。Web Worker 按查询读取倒排索引，界面按页加载正文和前后文。查询结果和索引分片有内存缓存，静态数据使用带版本的 URL 和 HTTP 缓存。关键词搜索不需要账号、AI API、数据库或常驻服务器。
+
+## 社区纠错
+
+读者可在搜索结果、全文和播放器上下文逐段提交纠错。跨段搜索结果按时间列出各段入口。网站记录录播 ID、段落 ID、原视频秒数和该期成稿指纹。Netlify Forms 保存建议，使用原生垃圾信息过滤和隐藏字段筛查。
+
+### 收件与审核
+
+1. 打开项目的 [Netlify Forms 后台](https://app.netlify.com/projects/funshiki-archive/forms)，在 `transcript-correction` 里选 **Download as CSV**。后台的 Spam 栏也能查看被误判的建议。邮件通知由同一后台的 **Submission notifications** 配置。
+2. 运行 `npm run corrections:review`，打开 [本地审核页](http://localhost:4174/)，导入 Netlify 的 CSV 或从 Netlify 表单 API 导出的 JSON 数组。审核页对照原文与建议，可按时间打开 Bilibili 原视频，并接受、修改后接受或拒绝。每项可写审核意见。
+3. 导出审核结果 JSON。下次可以导入该 JSON 续审，也可以继续导入新的 Netlify 导出。审核页只在本机回环地址提供，审核数据由本地浏览器读取。
+
+### 合并至 Final
+
+把审核结果交给本地 Codex，先预检，再应用确认通过的建议。
+
+```powershell
+npm run corrections:merge -- 'H:/路径/correction-reviews.json'
+npm run corrections:merge -- 'H:/路径/correction-reviews.json' --apply
+npm run import
+npm run build
+npm test
+```
+
+默认使用相邻项目的 `Final`。验收时可用 `--final <路径>` 指向隔离副本。合并逐段核对录播 ID、段落 ID、秒数和原文。若提交来自旧版，只在这些信息和当前段落一致时应用。发生原文或审核结果冲突时，查看 `Final/.community-corrections/conflicts.jsonl`。已应用的提交编号及修改记录见同目录的 `applied.jsonl`。写入中断时，确认没有另一合并进程后，清理残留的 `merge.lock`（文件中有进程号），再用相同命令加 `--apply` 续跑。
+
+合并只更新两份 Final 成稿的指定段落，保留段落时间、顺序和说话人。完成后提交生成的 `corpus/` 快照，通过现有 GitHub–Netlify 流程批量发布新版文稿、索引和下载。
 
 ## Netlify 本地预览与正式部署
 

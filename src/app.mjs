@@ -1,4 +1,5 @@
 import { CHUNK_SIZE, PAGE_SIZE, normalize, timeString, videoLinks } from './shared.mjs';
+import { correctionEditor, correctionLabel } from './corrections.mjs';
 
 const {page, index, recording} = document.documentElement.dataset;
 const root = '/data/' + index + '/';
@@ -13,6 +14,14 @@ function element(tag, text, attrs = {}) {
   if (text != null) node.textContent = text;
   for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
   return node;
+}
+function correctionControl(record, row, showTime = false) {
+  const wrapper = element('div');
+  const button = element('button', correctionLabel + (showTime ? ' · ' + timeString(row.start) : ''),
+    {type: 'button', class: 'correction-trigger'});
+  wrapper.append(button);
+  button.onclick = () => correctionEditor(button, record, row, element);
+  return wrapper;
 }
 const catalog = () => catalog.pending ??= get('catalog.json').catch(error => { catalog.pending = null; throw error; });
 const chunks = new Map();
@@ -117,6 +126,7 @@ async function resultCard(hit, records) {
   const next = rows[row + excerpt.length];
   if (next) context.append(element('p', timeString(next.start) + ' · ' + (next.speaker ? next.speaker + ' ' : '') + next.text));
   card.append(top, quote, actions);
+  for (const item of excerpt) card.append(correctionControl(record, item, excerpt.length > 1));
   if (context.childElementCount > 1) card.append(context);
   return card;
 }
@@ -234,7 +244,7 @@ if (page === 'episode') {
     try {
       const record = (await catalog()).find(r => r.id === recording);
       const last = Math.max(requested, Math.min(getIndex(through), requested + 50));
-      const rows = id ? await getRows(record.id, record.count, requested - 1, last + 1) : [];
+      const rows = await getRows(record.id, record.count, requested - 1, id ? last + 1 : 0);
       if (token !== selection || !dialog.open) return;
       const selected = id ? rows.find(row => row.id === id) : null;
       const start = selected?.start ?? 0;
@@ -259,7 +269,9 @@ if (page === 'episode') {
         const button = element('button', timeString(row.start), {class: 'stamp', 'aria-label': '定位视频 ' + timeString(row.start)});
         button.addEventListener('click', () => openPlayer(row.id));
         paragraph.append(button, document.createTextNode((row.speaker ? row.speaker + ' ' : '') + row.text));
-        context.append(paragraph);
+        const item = element('div');
+        item.append(paragraph, correctionControl(record, row));
+        context.append(item);
       }
     } catch (error) {
       if (token === selection) $('#player-note').textContent = error.message;
@@ -282,6 +294,15 @@ if (page === 'episode') {
   transcript.addEventListener('click', event => {
     const button = event.target.closest('[data-play]');
     if (button) openPlayer(button.dataset.play, button.dataset.play, button);
+    const correction = event.target.closest('[data-correct]');
+    if (correction) {
+      const speech = correction.closest('[data-row]');
+      const record = {id: recording, title: $('.episode-header h1').textContent,
+        manuscriptVersion: document.documentElement.dataset.manuscript};
+      const row = {id: speech.id, start: Number(correction.dataset.correct),
+        text: speech.querySelector('.speech-text span').textContent};
+      correctionEditor(correction, record, row, element);
+    }
   });
   const params = new URLSearchParams(location.search);
   if (params.has('at')) openPlayer(params.get('at'), params.get('end') ?? params.get('at'));

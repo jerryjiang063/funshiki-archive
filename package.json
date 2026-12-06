@@ -9,6 +9,8 @@
     "build": "node scripts/build.mjs",
     "dev": "npm run build && node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs",
+    "corrections:review": "node scripts/serve.mjs --review",
+    "corrections:merge": "node scripts/merge-corrections.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",
     "netlify:dev": "npm run build && npx --yes netlify-cli@27.23.0 dev --offline",
     "netlify:build": "npx --yes netlify-cli@27.23.0 build --offline",

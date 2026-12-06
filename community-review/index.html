@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泛式录播档案 · 本地纠错审核</title>
+<link rel="stylesheet" href="review.css">
+<script type="module" src="review.mjs"></script>
+<main>
+  <h1>文稿纠错审核</h1>
+  <p>打开 Netlify CSV、API 导出的 JSON 或此前保存的审核结果。关闭页面前请导出审核结果。</p>
+  <label for="file">导入文件</label>
+  <input id="file" type="file" accept=".csv,.json" multiple>
+  <div class="toolbar">
+    <label>状态 <select id="filter"><option value="pending">待审核</option><option value="all">全部</option><option value="accepted">已通过</option><option value="rejected">已拒绝</option></select></label>
+    <button id="export" disabled>导出审核结果 JSON</button>
+  </div>
+  <p id="status" role="status"></p>
+  <div id="items"></div>
+</main>
+<template id="card">
+  <article>
+    <h2></h2>
+    <p class="details"></p>
+    <a class="video" target="_blank" rel="noopener">回听 Bilibili 原视频 ↗</a>
+    <div class="comparison">
+      <section><h3>原始台词</h3><p class="original"></p></section>
+      <section><h3>建议修改</h3><p class="suggestion"></p></section>
+    </div>
+    <p class="reason"></p>
+    <label>审核后文本<textarea name="accepted_text" rows="4"></textarea></label>
+    <label>审核意见<textarea name="review_note" rows="2"></textarea></label>
+    <div class="toolbar">
+      <button data-action="accept">接受修改</button>
+      <button data-action="edited">接受编辑后的文本</button>
+      <button data-action="reject">拒绝修改</button>
+      <button data-action="pending">退回待审核</button>
+    </div>
+    <p class="message" role="status"></p>
+  </article>
+</template>
+</html>

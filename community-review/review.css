@@ -1,0 +1,13 @@
+:root { color-scheme: light dark; font: 16px/1.6 system-ui, sans-serif; }
+body { margin: 0 auto; max-width: 64rem; padding: 1rem; }
+h1, h2, h3, p { margin: 0 0 .55rem; }
+h2 { font-size: 1.1rem; }
+h3 { font-size: 1rem; }
+article { border: 1px solid GrayText; border-radius: .5rem; margin: 1rem 0; padding: 1rem; }
+.toolbar { display: flex; flex-wrap: wrap; gap: .5rem; margin: .65rem 0; }
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .5rem; margin: .65rem 0; }
+.comparison section { background: color-mix(in srgb, CanvasText 7%, Canvas); border-radius: .4rem; padding: .65rem; }
+article p { white-space: pre-wrap; overflow-wrap: anywhere; }
+article label { display: block; margin: .5rem 0; }
+textarea { box-sizing: border-box; display: block; width: 100%; resize: vertical; }
+button, select, textarea { font: inherit; }

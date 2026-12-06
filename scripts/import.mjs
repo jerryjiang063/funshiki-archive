@@ -1,14 +1,11 @@
-import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
-import { parseTime } from '../src/shared.mjs';
+import { manuscriptVersion, parseManuscript, readManuscript } from './manuscript.mjs';
 
 const final = resolve(process.argv[2] ?? '../FunshikiModel/Final');
 const metadata = JSON.parse(await readFile('recordings.json', 'utf8'));
 await mkdir('corpus', {recursive: true});
 
-const clean = (value) => value.replace(/^\uFEFF/, '').replaceAll('\r\n', '\n');
-const stamp = /\*\*\[(\d{1,3}:[0-5]\d:[0-5]\d)\]\*\* /g;
 const promised = [];
 for (const [file, record] of Object.entries(metadata)) {
   if (record.status !== 'reviewed') continue;
@@ -32,31 +29,14 @@ if (new Set(promised.map(({record}) => record.id)).size !== promised.length ||
 
 const prepared = [];
 for (const {file, record} of promised) {
-  const [timed, plain] = await Promise.all(['有时间轴', '无时间轴'].map(dir => readFile(join(final, dir, file), 'utf8').then(clean)));
-  if (timed.replace(stamp, '').trim() !== plain.trim()) throw new Error('两份文稿正文不同：' + file);
+  const {timed, plain} = await readManuscript(final, file);
   const target = join('corpus', record.id + '.json');
-  const hash = createHash('sha256').update(JSON.stringify([record, timed, plain, 2])).digest('hex');
+  const hash = manuscriptVersion(record, timed, plain);
   const existing = await readFile(target, 'utf8').then(JSON.parse).catch(error => {
     if (error.code !== 'ENOENT') throw error;
   });
   if (existing?.hash === hash) continue;
-  const chapters = [];
-  const rows = [];
-  for (const block of timed.trim().split(/\n[\t ]*\n+/)) {
-    if (/^# /.test(block)) continue;
-    if (/^## /.test(block)) {
-      chapters.push({title: block.slice(3).trim(), row: rows.length});
-      continue;
-    }
-    const match = /^(?:(> .+?) )?\*\*\[(\d{1,3}:[0-5]\d:[0-5]\d)\]\*\* ([\s\S]+)$/.exec(block);
-    if (!match || chapters.length === 0) throw new Error('缺少段落时间或章节：' + block.slice(0, 80));
-    const start = parseTime(match[2]);
-    if (start < (rows.at(-1)?.start ?? 0) || start >= record.duration) throw new Error('段落时间无效：' + match[2]);
-    rows.push({id: 'p' + (rows.length + 1), start, chapter: chapters.length - 1, text: match[3], speaker: match[1]?.slice(2) ?? null});
-  }
-  if (!rows.length) throw new Error('空文稿：' + file);
-  // The reading edition gives start times. The next start is an upper bound, not a subtitle end.
-  rows.forEach((row, index) => { row.end = rows[index + 1]?.start ?? record.duration; row.endBasis = 'next-start-boundary'; });
+  const {chapters, rows} = parseManuscript(timed, record.duration, file);
   const videoUrl = 'https://www.bilibili.com/video/' + record.bvid + '/';
   const words = rows.reduce((sum, row) => sum + Array.from(row.text.matchAll(/[\p{L}\p{N}]/gu)).length, 0);
   prepared.push({target, data: {...record, videoUrl, file, hash, words, chapters, rows, timed, plain}});

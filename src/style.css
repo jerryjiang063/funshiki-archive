@@ -155,6 +155,13 @@
   .stamp:hover { text-decoration: underline; }
   .speech-text { white-space: pre-wrap; word-break: break-word; line-height: 1.85; }
   .speech-text small { display: block; color: var(--muted); }
+  .speech-correction { grid-column: 2; }
+  .correction-trigger { border: 0; padding: 3px 0; background: transparent; color: var(--accent); font-size: .82rem; text-align: left; text-decoration: underline; }
+  .correction { margin: 6px 0 12px; min-width: 0; }
+  .correction-editor { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+  .correction-editor label { display: grid; gap: 4px; }
+  .correction-editor textarea { width: 100%; resize: vertical; font: inherit; color: inherit; background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 6px; }
+  .correction-editor .correction-original { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   dialog { width: min(690px, calc(100% - 24px)); max-height: 92dvh; overflow: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 15px; padding: 17px; overscroll-behavior: contain; }
   dialog::backdrop { background: #201313a8; }
   .player-top { display: flex; align-items: start; justify-content: space-between; gap: 9px; margin-bottom: 9px; }
@@ -199,6 +206,7 @@
     .result { padding: 11px 9px; }
     .result-actions { row-gap: 6px; }
     .speech { grid-template-columns: minmax(0,1fr); gap: 1px; padding-block: 7px; }
+    .speech-correction { grid-column: 1; }
     .speech p,.speech-text { font-size: .96rem; }
     .site-footer { margin-top: 32px; }
   }

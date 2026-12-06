@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {mkdir, mkdtemp, readFile, readdir, rm, writeFile, cp} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -127,5 +128,59 @@ test('从空站增量导入真实文稿、更新索引且重复运行不重写',
     assert.equal((await nextSearch({q:'京吹',mode:'exact'})).total, 47);
   } finally {
     await rm(work, {recursive:true, force:true});
+  }
+});
+
+test('纠错只合并通过的台词，保留两个 Final 版本的时间和其余内容，再生成搜索和下载', async () => {
+  const work = await mkdtemp(join(tmpdir(), 'archive-corrections-'));
+  const final = join(work, 'Final');
+  const timed = join(final, '有时间轴', fixture.file);
+  const plain = join(final, '无时间轴', fixture.file);
+  const beforeTimed = '\uFEFF' + fixture.timed.replaceAll('\n', '\r\n');
+  const beforePlain = fixture.plain;
+  const input = join(work, 'reviews.json');
+  const row = fixture.rows[0];
+  const replacement = row.text + '\n蓝色校对示例。';
+  const entry = (i, overrides = {}) => ({
+    submission_key: randomUUID(), recording_id: fixture.id, status: 'accepted', manuscript_version: fixture.hash,
+    line_id: fixture.rows[i].id, timestamp: fixture.rows[i].start, original_text: fixture.rows[i].text,
+    accepted_text: replacement, ...overrides
+  });
+  const accepted = entry(0);
+  const reviews = [accepted, accepted, entry(1, {timestamp: 1}), entry(2, {original_text: '旧原文'}),
+    entry(3, {line_id: 'p9999'}), entry(4), entry(4, {accepted_text: '另一个改法'}),
+    entry(5, {status: 'rejected'}), entry(6, {status: 'pending'}), entry(7, {recording_id: 'unknown'})];
+  const execute = (script, ...args) => {
+    const result = spawnSync(process.execPath, ['scripts/' + script + '.mjs', ...args], {cwd: work, encoding: 'utf8'});
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout;
+  };
+  try {
+    await Promise.all(['scripts', 'src', 'recordings.json'].map(dir => cp(dir, join(work, dir), {recursive: true})));
+    await Promise.all(['有时间轴', '无时间轴'].map(dir => mkdir(join(final, dir), {recursive: true})));
+    await Promise.all([[timed, beforeTimed], [plain, beforePlain], [input, JSON.stringify({version: 1, reviews})]]
+      .map(([path, body]) => writeFile(path, body)));
+    const run = (...args) => execute('merge-corrections', input, '--final', final, ...args);
+    assert.match(run(), /预检：1 条通过，1 条重复，6 条冲突/);
+    assert.equal(await readFile(timed, 'utf8'), beforeTimed);
+    assert.match(run('--apply'), /应用：1 条通过，1 条重复，6 条冲突/);
+    assert.equal(await readFile(timed, 'utf8'), beforeTimed.replace(row.text, replacement.replaceAll('\n', '\r\n')));
+    assert.equal(await readFile(plain, 'utf8'), beforePlain.replace(row.text, replacement));
+    assert.match(run('--apply'), /应用：0 条通过，2 条重复，6 条冲突/);
+    const log = await readFile(join(final, '.community-corrections', 'applied.jsonl'), 'utf8');
+    assert.equal(JSON.parse(log).submission_key, accepted.submission_key);
+    assert.match(execute('import', final), /更新 1 \/ 1 期/);
+    assert.match(execute('build'), /816 段/);
+    const result = await json(join(work, 'corpus', fixture.id + '.json'));
+    assert.notEqual(result.hash, fixture.hash);
+    assert.deepEqual(result.rows, [{...row, text: replacement}, ...fixture.rows.slice(1)]);
+    const [hash] = await readdir(join(work, 'dist/data'));
+    const base = join(work, 'dist/data', hash);
+    const rebuilt = createSearch(await json(join(base, 'catalog.json')), await json(join(base, 'timeline.json')),
+      key => json(join(base, 'i', key + '.json')));
+    assert.equal((await rebuilt({q: '蓝色校对示例', mode: 'exact'})).hits[0].seconds, row.start);
+    assert.ok((await readFile(join(base, 'r', fixture.id, 'plain.md'), 'utf8')).includes(replacement));
+  } finally {
+    await rm(work, {recursive: true, force: true});
   }
 });

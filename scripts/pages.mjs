@@ -1,13 +1,14 @@
 import {timeString} from '../src/shared.mjs';
+import {correctionLabel} from '../src/corrections.mjs';
 
 export const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
 }[char]));
 
 const magnifier = '<span class="magnifier" aria-hidden="true"></span>';
-function shell(title, page, main, data, episode = '') {
+function shell(title, page, main, data, episode = '', manuscript = '') {
   return `<!DOCTYPE html>
-<html lang="zh-CN" data-index="${data}" data-page="${page}" data-recording="${episode}">
+<html lang="zh-CN" data-index="${data}" data-page="${page}" data-recording="${episode}" data-manuscript="${manuscript}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
@@ -92,7 +93,8 @@ export function episode(record, data) {
   const reading = chapters.map(({title, row}, chapter) => `<section class="chapter" id="c${chapter + 1}"><h2>${escape(title)}</h2>
 ${rows.slice(row, chapters[chapter + 1]?.row).map(item => `<div class="speech" id="${item.id}" data-row>
 <button type="button" data-play="${item.id}" class="stamp" aria-label="定位视频 ${timeString(item.start)}"><time>${timeString(item.start)}</time></button>
-<button type="button" data-play="${item.id}" class="speech-text">${item.speaker ? `<small>${escape(item.speaker)}</small>` : ''}<span>${escape(item.text)}</span></button></div>`).join('')}</section>`).join('');
+<button type="button" data-play="${item.id}" class="speech-text">${item.speaker ? `<small>${escape(item.speaker)}</small>` : ''}<span>${escape(item.text)}</span></button>
+<div class="speech-correction"><button type="button" class="correction-trigger" data-correct="${item.start}">${correctionLabel}</button></div></div>`).join('')}</section>`).join('');
   return shell(record.title, 'episode', `<a class="back" href="/archive/">← 返回录播档案</a>
 <header class="episode-header"><div class="record-meta">${metadata(record)}<span class="review">已完成复核</span></div><h1>${escape(record.title)}</h1>
 <div class="tags">${record.topics.map(t => `<span>${escape(t)}</span>`).join('')}</div>
@@ -100,5 +102,5 @@ ${rows.slice(row, chapters[chapter + 1]?.row).map(item => `<div class="speech" i
 <details class="downloads" open><summary>下载完整文稿</summary><div>${links.map(([file, label]) => `<a download="${escape(record.title)}-${file}" href="/data/${data}/r/${id}/${file}">${label} ↓</a>`).join('')}</div></details></header>
 <section class="episode-search"><h2>搜索本期</h2>${searchForm([], true)}</section>
 <div class="reading"><aside><nav aria-label="章节导航"><strong>章节</strong><ol>${chapters.map(({title}, i) => `<li><a href="#c${i + 1}">${escape(title)}</a></li>`).join('')}</ol></nav></aside>
-<div class="transcript">${reading}</div></div>`, data, id);
+<div class="transcript">${reading}</div></div>`, data, id, record.hash);
 }

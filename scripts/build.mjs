@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { home, archive, episode } from './pages.mjs';
+import { formName, formPath, honeypot, metadataFields } from '../src/corrections.mjs';
 import { CHUNK_SIZE, CROSS_PARAGRAPH_GAP, MAX_QUERY, POSITION_BASE, normalize, shardFor } from '../src/shared.mjs';
 
 const records = JSON.parse(await readFile('recordings.json', 'utf8'));
@@ -48,7 +49,7 @@ const timeline = [];
 for (const recording of recordings) {
   const {id, rows, timed, plain, hash, file, ...metadata} = recording;
   const base = timeline.length;
-  catalog.push({id, ...metadata, base, count: rows.length});
+  catalog.push({id, ...metadata, base, count: rows.length, manuscriptVersion: hash});
   const normalized = rows.map(row => Array.from(normalize(row.text)));
   for (const [i, row] of rows.entries()) {
     const own = normalized[i];
@@ -83,6 +84,12 @@ await outputJSON('timeline.json', timeline);
 await outputJSON('shards.json', Object.keys(index));
 await output('index.html', home(catalog, version));
 await output('archive/index.html', archive(catalog, version));
+await output(formPath.slice(1), `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>文稿纠错</title>
+<form name="${formName}" method="POST" data-netlify="true" netlify-honeypot="${honeypot}" hidden>
+<input type="hidden" name="form-name" value="${formName}"><input name="${honeypot}">
+<input name="recording_name"><textarea name="suggested_text"></textarea><textarea name="reason"></textarea>
+${metadataFields.filter(field => field !== 'recording_name').map(field => `<input type="hidden" name="${field}">`).join('')}
+</form></html>`);
 await cp('src', temporary, {recursive: true});
 await rm('dist', {recursive: true, force: true});
 await rename(temporary, 'dist');
