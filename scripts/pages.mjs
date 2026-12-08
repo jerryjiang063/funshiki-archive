@@ -76,8 +76,9 @@ export function home(catalog, data) {
 <div class="hero-stats"><span><strong>${catalog.length}</strong> 期录播</span><span><strong>${Math.floor(seconds / 3600)} 小时 ${Math.floor(seconds % 3600 / 60)} 分</strong> 录像</span><span><strong>${catalog.reduce((sum, r) => sum + r.count, 0).toLocaleString('zh-CN')}</strong> 段文稿</span></div></section>
 <section class="search-panel"><h2>全文搜索</h2>${searchForm(catalog)}
 <div class="suggestions">${topics.map(topic => `<button type="button" data-query="${escape(topic)}">${escape(topic)}</button>`).join('')}</div></section>
-<section id="recent"><div class="section-title"><h2>最近收录</h2><a href="/archive/">查看全部 →</a></div>
-${catalog.slice(0, 4).map(card).join('') || '<p>暂无已复核录播。</p>'}</section>`, data);
+<section id="recent"><div class="section-title"><h2>最近收录</h2></div>
+${catalog.slice(0, 5).map(card).join('') || '<p>暂无已复核录播。</p>'}
+<a class="primary" href="/archive/">查看完整录播</a></section>`, data);
 }
 
 export function archive(catalog, data) {
