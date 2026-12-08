@@ -164,6 +164,13 @@
   .correction-editor .correction-original { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   dialog { width: min(690px, calc(100% - 24px)); max-height: 92dvh; overflow: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 15px; padding: 17px; overscroll-behavior: contain; }
   dialog::backdrop { background: #201313a8; }
+  #review-recruitment { width: min(480px, calc(100% - 24px)); padding: clamp(16px, 5vw, 28px); }
+  #review-recruitment header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  #review-recruitment h2 { font-size: clamp(1.15rem, 5vw, 1.45rem); padding-block: 7px; }
+  #review-recruitment button { width: 44px; min-height: 44px; padding: 0; font-size: 1.5rem; }
+  #review-recruitment p { margin-top: 12px; }
+  #review-recruitment a { overflow-wrap: anywhere; }
+  #review-recruitment img { display: block; width: min(148px, 50%); height: auto; margin: 14px auto 0; }
   .player-top { display: flex; align-items: start; justify-content: space-between; gap: 9px; margin-bottom: 9px; }
   .player-top h2 { font-size: 1.23rem; }
   .player-top p,.muted { color: var(--muted); font-size: .83rem; }

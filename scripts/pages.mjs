@@ -6,6 +6,13 @@ export const escape = value => String(value).replace(/[&<>"']/g, char => ({
 }[char]));
 
 const magnifier = '<span class="magnifier" aria-hidden="true"></span>';
+const reviewRecruitment = `<dialog id="review-recruitment" aria-labelledby="review-recruitment-title">
+<header><h2 id="review-recruitment-title">现周目语音核实小帮手招募</h2><form method="dialog"><button type="submit" aria-label="关闭招募公告" autofocus>×</button></form></header>
+<p>这轮要整理的录播比较多，AI 语音识别偶尔会听错人名、作品名等专有名词。泛式档案正在招募语音核实小帮手，想请大家帮忙回听有疑问的片段，确认原话。</p>
+<p>如果你有兴趣，或者有空想帮忙听几段，欢迎发邮件联系 <a href="mailto:fanshidegou@outlook.com">fanshidegou@outlook.com</a>。</p>
+<p>十分感谢你为泛式档案所作的贡献！</p>
+<img src="/visuals/review-recruitment.png" width="300" height="300" alt="贴贴表情包">
+</dialog>`;
 function shell(title, page, main, data, episode = '', manuscript = '') {
   return `<!DOCTYPE html>
 <html lang="zh-CN" data-index="${data}" data-page="${page}" data-recording="${episode}" data-manuscript="${manuscript}">
@@ -29,6 +36,7 @@ function shell(title, page, main, data, episode = '', manuscript = '') {
 <main id="main" class="site-width">${main}</main>
 <footer class="site-footer"><div class="site-width"><span>FUNSHIKI ARCHIVE</span><span>非官方粉丝档案 · 视频来自 <a href="https://space.bilibili.com/281341996?spm_id_from=333.337.0.0" target="_blank" rel="noopener">下播型泛式录播组</a> · By <a href="https://github.com/jerryjiang063" target="_blank" rel="noopener">Jerry Jiang</a></span></div></footer>
 ${page === 'episode' ? player : ''}
+${reviewRecruitment}
 </body></html>`;
 }
 

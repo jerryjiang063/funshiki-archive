@@ -9,6 +9,7 @@ const get = async (path) => {
   return response.json();
 };
 const $ = (selector) => document.querySelector(selector);
+$('#review-recruitment')?.showModal();
 function element(tag, text, attrs = {}) {
   const node = document.createElement(tag);
   if (text != null) node.textContent = text;
