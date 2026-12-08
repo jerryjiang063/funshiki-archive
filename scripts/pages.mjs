@@ -36,7 +36,7 @@ function shell(title, page, main, data, episode = '', manuscript = '') {
 <main id="main" class="site-width">${main}</main>
 <footer class="site-footer"><div class="site-width"><span>FUNSHIKI ARCHIVE</span><span>非官方粉丝档案 · 视频来自 <a href="https://space.bilibili.com/281341996?spm_id_from=333.337.0.0" target="_blank" rel="noopener">下播型泛式录播组</a> · By <a href="https://github.com/jerryjiang063" target="_blank" rel="noopener">Jerry Jiang</a></span></div></footer>
 ${page === 'episode' ? player : ''}
-${reviewRecruitment}
+${page === 'search' ? reviewRecruitment : ''}
 </body></html>`;
 }
 

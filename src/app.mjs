@@ -9,7 +9,18 @@ const get = async (path) => {
   return response.json();
 };
 const $ = (selector) => document.querySelector(selector);
-$('#review-recruitment')?.showModal();
+const recruitment = $('#review-recruitment');
+if (recruitment) {
+  try {
+    const key = 'funshiki-archive:review-recruitment-seen';
+    if (sessionStorage.getItem(key) === null) {
+      sessionStorage.setItem(key, '1');
+      recruitment.showModal();
+    }
+  } catch {
+    // Skip the announcement if the browser cannot remember it for this tab.
+  }
+}
 function element(tag, text, attrs = {}) {
   const node = document.createElement(tag);
   if (text != null) node.textContent = text;
