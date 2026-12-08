@@ -127,11 +127,11 @@ if (page === 'archive') {
   }
 
   function filter() {
-    const {title, order, dateFrom, dateTo, pageSize: size} = Object.fromEntries(new FormData(form));
+    const {title, reviewStatus, order, dateFrom, dateTo, pageSize: size} = Object.fromEntries(new FormData(form));
     const query = normalize(title);
     const direction = order === 'old' ? 1 : -1;
-    matches = cards.filter(({dataset: {title: name, date}}) =>
-      normalize(name).includes(query) &&
+    matches = cards.filter(({dataset: {title: name, date, status}}) =>
+      normalize(name).includes(query) && (!reviewStatus || status === reviewStatus) &&
       (!dateFrom || date >= dateFrom) && (!dateTo || (date && date <= dateTo))
     ).sort((a, b) => {
       if (!a.dataset.date || !b.dataset.date) return Number(Boolean(b.dataset.date)) - Number(Boolean(a.dataset.date));

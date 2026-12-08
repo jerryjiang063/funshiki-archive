@@ -45,6 +45,7 @@ function searchForm(catalog, scoped = false) {
 <label class="searchbar">${magnifier}<input name="q" type="search" placeholder="${scoped ? '搜索本期原文' : '输入番名、人物或一句原话'}" aria-label="搜索关键词" required maxlength="120"><button class="primary">搜索</button></label>
 <details class="filters"><summary>筛选与排序</summary><div class="filter-grid">
 ${scoped ? '' : `<label>录播<select name="episode"><option value="">全部录播</option>${catalog.map(r => `<option value="${escape(r.id)}">${escape(r.title)}</option>`).join('')}</select></label>
+<label>复核状态<select name="reviewStatus"><option value="">全部</option><option value="reviewed">已完成复核</option><option value="ai-reviewed">未完成复核</option></select></label>
 <label>直播日期起<input name="dateFrom" type="date"></label><label>直播日期止<input name="dateTo" type="date"></label>`}
 <label>视频时间起<input name="from" placeholder="00:00:00" autocomplete="off"></label>
 <label>视频时间止<input name="to" placeholder="01:30:00" autocomplete="off"></label>
@@ -55,13 +56,14 @@ ${scoped ? '' : `<label>录播<select name="episode"><option value="">全部录�
 }
 
 const metadata = r => `<span>${r.date ?? '日期未知'}</span><span>${timeString(r.duration)}</span><span>${r.words.toLocaleString('zh-CN')} 字</span>`;
+const reviewLabel = r => r.status === 'reviewed' ? '已完成复核' : '未完成复核';
 function card(r) {
-  return `<article class="record-card" data-card data-title="${escape(r.title)}" data-date="${r.date ?? ''}" data-topics="${escape(r.topics.join('|'))}">
+  return `<article class="record-card" data-card data-status="${r.status}" data-title="${escape(r.title)}" data-date="${r.date ?? ''}" data-topics="${escape(r.topics.join('|'))}">
 <div class="record-symbol" aria-hidden="true"><span>▶</span></div><div class="record-body">
 <div class="record-meta">${metadata(r)}</div>
 <h3><a href="/archive/${r.id}/">${escape(r.title)}</a></h3>
 <div class="tags">${r.topics.map(topic => `<span>${escape(topic)}</span>`).join('')}</div></div>
-<div class="record-aside"><span class="review">已完成复核</span><a href="${r.videoUrl}" target="_blank" rel="noopener">Bilibili ↗</a></div></article>`;
+<div class="record-aside"><span class="review">${reviewLabel(r)}</span><a href="${r.videoUrl}" target="_blank" rel="noopener">Bilibili ↗</a></div></article>`;
 }
 
 export function home(catalog, data) {
@@ -82,9 +84,10 @@ ${catalog.slice(0, 5).map(card).join('') || '<p>暂无已复核录播。</p>'}
 }
 
 export function archive(catalog, data) {
-  return shell('录播档案', 'archive', `<div class="page-heading"><h1>录播档案</h1><p>浏览已完成复核的直播录播与完整文字稿。</p></div>
+  return shell('录播档案', 'archive', `<div class="page-heading"><h1>录播档案</h1><p>浏览直播录播与完整文字稿。</p></div>
 <form id="archive-filters" class="archive-filters"><label>标题<input name="title" type="search" placeholder="搜索录播标题"></label>
 <details class="filters"><summary>进一步筛选</summary><div class="filter-grid">
+<label>复核状态<select name="reviewStatus"><option value="">全部</option><option value="reviewed">已完成复核</option><option value="ai-reviewed">未完成复核</option></select></label>
 <label>直播日期起<input name="dateFrom" type="date"></label>
 <label>直播日期止<input name="dateTo" type="date"></label>
 <label>日期顺序<select name="order"><option value="new">由新到旧</option><option value="old">由旧到新</option></select></label>
@@ -110,7 +113,8 @@ ${rows.slice(row, chapters[chapter + 1]?.row).map(item => `<div class="speech" i
 <button type="button" data-play="${item.id}" class="speech-text">${item.speaker ? `<small>${escape(item.speaker)}</small>` : ''}<span>${escape(item.text)}</span></button>
 <div class="speech-correction"><button type="button" class="correction-trigger" data-correct="${item.start}">${correctionLabel}</button></div></div>`).join('')}</section>`).join('');
   return shell(record.title, 'episode', `<a class="back" href="/archive/">← 返回录播档案</a>
-<header class="episode-header"><div class="record-meta">${metadata(record)}<span class="review">已完成复核</span></div><h1>${escape(record.title)}</h1>
+<header class="episode-header"><div class="record-meta">${metadata(record)}<span class="review">${reviewLabel(record)}</span></div><h1>${escape(record.title)}</h1>
+${record.status === 'ai-reviewed' ? '<p>本文已完成 AI Review，仍在人工复核中。人名、断句和听写可能有误，欢迎<a href="https://review.spyccb.top/">参与听校</a>。</p>' : ''}
 <div class="tags">${record.topics.map(t => `<span>${escape(t)}</span>`).join('')}</div>
 <div class="episode-actions"><button id="episode-video" class="primary">打开嵌入播放器</button><a href="${record.videoUrl}" ${external}>Bilibili 原视频 ↗</a></div>
 <details class="downloads" open><summary>下载完整文稿</summary><div>${links.map(([file, label]) => `<a download="${escape(record.title)}-${file}" href="/data/${data}/r/${id}/${file}">${label} ↓</a>`).join('')}</div></details></header>

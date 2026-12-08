@@ -21,22 +21,15 @@ npm run dev
 
 访问 [本地网站](http://localhost:4173/)。`npm run dev` 会先构建。`npm run preview` 可直接预览现有的 `dist/`。
 
-## 添加已复核录播
+## 同步录播及复核状态
 
-1. 在转录项目的 `Final/有时间轴` 和 `Final/无时间轴` 中放入同名 Markdown 成稿。
-2. 在本项目的 [recordings.json](recordings.json) 登记该成稿的文件名及已核验的录像资料。可以复制现有记录的字段。直播日期未知时用 `null`。只有完成最终 AI Review 并已输出 Final 的版本，才使用 `"status": "reviewed"`。话题用于目录筛选。
-3. 在网站项目运行下面的导入和构建命令。
+在网站项目运行 `node scripts/sync-review.mjs ../FunshikiModel`，再运行 `npm run build`。同步器逐期核验完整视频、源指纹、全文报告和连续审阅范围。OneNote 首期使用独立的第三阶段审阅记录。AI Review 完成后发布两份阅读稿。后台确认完成且待复核列表为空时，自动切换到 Final 和「已完成复核」标签。重新开启复核后恢复「未完成复核」。网站从同步后的登记表与语料快照构建。
 
-```powershell
-npm run import
-npm run build
-```
-
-`npm run import` 默认从相邻的 `../FunshikiModel/Final` 读取。也可执行 `npm run import -- 'H:/另一目录/Final'`。导入器校验两份正文一致，根据内容指纹更新新增或变更的录播。目录、单期页面、下载及索引由构建自动生成。重新导入同一内容会跳过写入。给录播换文件名时保留原有 ID。
+Windows 发布机使用专用 Git checkout 定期执行 `scripts/publish-reviews.ps1 -ModelRoot H:/FunshikiModel`，有变更时构建、提交并推送，由 Netlify 部署。
 
 `parts` 负责把文稿时间映射到对应 Bilibili 分 P。每一项提供分 P 序号 `p`，可选 `cid`，以及原稿时间范围 `from`（含）、`to`（不含）、该范围起点在分 P 中的秒数 `offset`。目标秒数为文稿秒数减 `from` 再加 `offset`。确认有裁切、合并或片头差异时，按连续区间登记。未确认的区间可以留空，页面会提供原视频链接。仅保留可核实的数据。
 
-文稿段落的开始时间来自 Final。结束边界来自下一段开始时间或视频结束，标记为 `next-start-boundary`。原项目的中间 ASR、SRT 和 JSONL 可供校对参考；此网站的全文及下载取自当前 Final 版。标为「疑似观众提问」的段落保留在正文及上下文，主播搜索索引会排除这些段落。
+文稿段落的开始时间来自对应版本的时间轴阅读稿。结束边界来自下一段开始时间或视频结束，标记为 `next-start-boundary`。原项目的中间 ASR、SRT 和 JSONL 可供校对参考；网站全文及下载来自同一发布快照。标为「疑似观众提问」的段落保留在正文及上下文，主播搜索索引会排除这些段落。
 
 ## 搜索
 

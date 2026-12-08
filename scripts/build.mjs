@@ -6,7 +6,7 @@ import { formName, formPath, honeypot, metadataFields } from '../src/corrections
 import { CHUNK_SIZE, CROSS_PARAGRAPH_GAP, MAX_QUERY, POSITION_BASE, normalize, shardFor } from '../src/shared.mjs';
 
 const records = JSON.parse(await readFile('recordings.json', 'utf8'));
-const recordings = await Promise.all(Object.values(records).filter(record => record.status === 'reviewed').map(async record => {
+const recordings = await Promise.all(Object.values(records).filter(record => ['reviewed', 'ai-reviewed'].includes(record.status)).map(async record => {
   const saved = JSON.parse(await readFile('corpus/' + record.id + '.json', 'utf8'));
   for (const [key, value] of Object.entries(record)) {
     if (JSON.stringify(saved[key]) !== JSON.stringify(value)) throw new Error('请重新导入：' + record.id);

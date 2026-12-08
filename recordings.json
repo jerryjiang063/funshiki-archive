@@ -61,6 +61,108 @@
     ],
     "mappingNotes": "Bilibili P2 标示 5110 秒，本地同名分 P 时长 5109.411 秒。"
   },
+  "BV11n6pBBEJo_P01_20260131_203217.md": {
+    "id": "bv11n6pbbejo-p1",
+    "title": "BV11n6pBBEJo_P01_20260131_203217",
+    "date": "2026-01-31",
+    "bvid": "BV11n6pBBEJo",
+    "duration": 15915,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 15915,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV13zxH6jE1B_P01_20261031_201100.md": {
+    "id": "bv13zxh6je1b-p1",
+    "title": "BV13zxH6jE1B_P01_20261031_201100",
+    "date": "2026-10-31",
+    "bvid": "BV13zxH6jE1B",
+    "duration": 17372,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 17372,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV14p8p6DEKC_P01_20260822_200347-弹幕版.md": {
+    "id": "bv14p8p6dekc-p1",
+    "title": "BV14p8p6DEKC_P01_20260822_200347-弹幕版",
+    "date": "2026-08-22",
+    "bvid": "BV14p8p6DEKC",
+    "duration": 19523,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 19523,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV166bE6fEsr_P01_20260905_194545.md": {
+    "id": "bv166be6fesr-p1",
+    "title": "BV166bE6fEsr_P01_20260905_194545",
+    "date": "2026-09-05",
+    "bvid": "BV166bE6fEsr",
+    "duration": 19230,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 19230,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1B4odBhEBY_P01_20260425_202844.md": {
+    "id": "bv1b4odbheby-p1",
+    "title": "BV1B4odBhEBY_P01_20260425_202844",
+    "date": "2026-04-25",
+    "bvid": "BV1B4odBhEBY",
+    "duration": 16909,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 16909,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1BfJW6UEKM_P01_20260613_202549.md": {
+    "id": "bv1bfjw6uekm-p1",
+    "title": "BV1BfJW6UEKM_P01_20260613_202549",
+    "date": "2026-06-13",
+    "bvid": "BV1BfJW6UEKM",
+    "duration": 16596,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 16596,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
   "BV1Dmea6FEbv_P01_20260919_201448.md": {
     "id": "bv1dmea6febv-p1",
     "title": "【泛式/录播】这梗太土了，我不玩了 · P1",
@@ -80,81 +182,209 @@
     ],
     "mappingNotes": "Bilibili P1 标示 2069 秒，本地同名分 P 时长 2068.833 秒。"
   },
-  "BV1gH6QBhEmA_P01_20260110_202721.md": {
-    "id": "bv1gh6qbhema-p1",
-    "title": "【泛式/录播】84%观众觉得主播更涩",
-    "date": "2026-01-10",
-    "bvid": "BV1gH6QBhEmA",
-    "duration": 15911,
-    "status": "reviewed",
+  "BV1Dmea6FEbv_P02_20260919_204920.md": {
+    "id": "bv1dmea6febv-p2",
+    "title": "BV1Dmea6FEbv_P02_20260919_204920",
+    "date": "2026-09-19",
+    "bvid": "BV1Dmea6FEbv",
+    "duration": 15608,
+    "topics": [],
+    "parts": [
+      {
+        "p": 2,
+        "from": 0,
+        "to": 15608,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1EZ426PEBY_P01_20260829_201349.md": {
+    "id": "bv1ez426peby-p1",
+    "title": "BV1EZ426PEBY_P01_20260829_201349",
+    "date": "2026-08-29",
+    "bvid": "BV1EZ426PEBY",
+    "duration": 16991,
     "topics": [],
     "parts": [
       {
         "p": 1,
         "from": 0,
-        "to": 15911,
-        "offset": 0,
-        "cid": 35309094564
+        "to": 16991,
+        "offset": 0
       }
     ],
-    "mappingNotes": "Bilibili P1 标示 15911 秒，本地同名分 P 时长 15910.749 秒。"
+    "status": "ai-reviewed"
   },
-  "BV1ifyGz4EyC_P01_20261121_221340.md": {
-    "id": "bv1ifygz4eyc-p1",
-    "title": "【泛式/录播】我是这个直播间的女主角，应该是……",
-    "date": "2026-11-21",
-    "bvid": "BV1ifyGz4EyC",
-    "duration": 6296,
-    "status": "reviewed",
+  "BV1EtAKzuEyr_P01_20260321_202039.md": {
+    "id": "bv1etakzueyr-p1",
+    "title": "BV1EtAKzuEyr_P01_20260321_202039",
+    "date": "2026-03-21",
+    "bvid": "BV1EtAKzuEyr",
+    "duration": 18252,
     "topics": [],
     "parts": [
       {
         "p": 1,
         "from": 0,
-        "to": 6296,
-        "offset": 0,
-        "cid": 43822419843
+        "to": 18252,
+        "offset": 0
       }
     ],
-    "mappingNotes": "Bilibili P1 标示 6296 秒，本地同名分 P 时长 6295.150 秒。"
+    "status": "ai-reviewed"
   },
-  "BV1ox9dBnER1_P01_20260502_202144.md": {
-    "id": "bv1ox9dbner1-p1",
-    "title": "【泛式/录播】同龄人：看录播。我：看直播。就很... · P1",
-    "date": "2026-05-02",
-    "bvid": "BV1ox9dBnER1",
-    "duration": 17739,
-    "status": "reviewed",
+  "BV1H8xt62EVX_P01_20261101_191252.md": {
+    "id": "bv1h8xt62evx-p1",
+    "title": "BV1H8xt62EVX_P01_20261101_191252",
+    "date": "2026-11-01",
+    "bvid": "BV1H8xt62EVX",
+    "duration": 5432,
     "topics": [],
     "parts": [
       {
         "p": 1,
         "from": 0,
-        "to": 17739,
-        "offset": 0,
-        "cid": 38050990182
+        "to": 5432,
+        "offset": 0
       }
     ],
-    "mappingNotes": "Bilibili P1 标示 17739 秒，本地同名分 P 时长 17738.500 秒。"
+    "status": "ai-reviewed"
   },
-  "BV1p81gzaE1z_P03_彩蛋.md": {
-    "id": "bv1p81gzae1z-p3",
-    "title": "【泛式/录播】直播间里来了个赛博坦人 · P3 彩蛋",
-    "date": "2026-11-28",
-    "bvid": "BV1p81gzaE1z",
-    "duration": 571,
-    "status": "reviewed",
+  "BV1JvX2B8Ezk_P01_20260328_201950.md": {
+    "id": "bv1jvx2b8ezk-p1",
+    "title": "BV1JvX2B8Ezk_P01_20260328_201950",
+    "date": "2026-03-28",
+    "bvid": "BV1JvX2B8Ezk",
+    "duration": 17420,
     "topics": [],
     "parts": [
       {
-        "p": 3,
+        "p": 1,
         "from": 0,
-        "to": 571,
-        "offset": 0,
-        "cid": 44007033762
+        "to": 17420,
+        "offset": 0
       }
     ],
-    "mappingNotes": "Bilibili P3 标示 571 秒，本地同名分 P 时长 570.944 秒。"
+    "status": "ai-reviewed"
+  },
+  "BV1LLLL6GEhC_P01_20260516_203016.md": {
+    "id": "bv1llll6gehc-p1",
+    "title": "BV1LLLL6GEhC_P01_20260516_203016",
+    "date": "2026-05-16",
+    "bvid": "BV1LLLL6GEhC",
+    "duration": 16563,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 16563,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1PZs769EAh_P01_20261114_201958.md": {
+    "id": "bv1pzs769eah-p1",
+    "title": "BV1PZs769EAh_P01_20261114_201958",
+    "date": "2026-11-14",
+    "bvid": "BV1PZs769EAh",
+    "duration": 14984,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 14984,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1Q9D1B6E6W_P01_20260411_201404.md": {
+    "id": "bv1q9d1b6e6w-p1",
+    "title": "BV1Q9D1B6E6W_P01_20260411_201404",
+    "date": "2026-04-11",
+    "bvid": "BV1Q9D1B6E6W",
+    "duration": 17569,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 17569,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1VS3j6PEic_P01_【7月25日】P1.md": {
+    "id": "bv1vs3j6peic-p1",
+    "title": "BV1VS3j6PEic_P01_【7月25日】P1",
+    "date": null,
+    "bvid": "BV1VS3j6PEic",
+    "duration": 4743,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 4743,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1VS3j6PEic_P02_【7月25日】P2.md": {
+    "id": "bv1vs3j6peic-p2",
+    "title": "BV1VS3j6PEic_P02_【7月25日】P2",
+    "date": null,
+    "bvid": "BV1VS3j6PEic",
+    "duration": 12631,
+    "topics": [],
+    "parts": [
+      {
+        "p": 2,
+        "from": 0,
+        "to": 12631,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1XWb16sEkb_P01_20260815_201916.md": {
+    "id": "bv1xwb16sekb-p1",
+    "title": "BV1XWb16sEkb_P01_20260815_201916",
+    "date": "2026-08-15",
+    "bvid": "BV1XWb16sEkb",
+    "duration": 16550,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 16550,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1XZYo6vEWn_P01_20260912_200112.md": {
+    "id": "bv1xzyo6vewn-p1",
+    "title": "BV1XZYo6vEWn_P01_20260912_200112",
+    "date": "2026-09-12",
+    "bvid": "BV1XZYo6vEWn",
+    "duration": 9478,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 9478,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
   },
   "BV1XZYo6vEWn_P02_20260912_223913.md": {
     "id": "bv1xzyo6vewn-p2",
@@ -175,6 +405,40 @@
     ],
     "mappingNotes": "Bilibili P2 标示 8027 秒，本地同名分 P 时长 8026.732 秒。"
   },
+  "BV1XhKT6dEFK_P01_20260718_201431.md": {
+    "id": "bv1xhkt6defk-p1",
+    "title": "BV1XhKT6dEFK_P01_20260718_201431",
+    "date": "2026-07-18",
+    "bvid": "BV1XhKT6dEFK",
+    "duration": 16478,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 16478,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1Yb3S6dEs9_P01_20260801_202703-弹幕版.md": {
+    "id": "bv1yb3s6des9-p1",
+    "title": "BV1Yb3S6dEs9_P01_20260801_202703-弹幕版",
+    "date": "2026-08-01",
+    "bvid": "BV1Yb3S6dEs9",
+    "duration": 13478,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 13478,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
   "BV1Yb3S6dEs9_P02_20260802_001139-弹幕版.md": {
     "id": "bv1yb3s6des9-p2",
     "title": "【泛式/录播】《全缺。》 · P2",
@@ -193,6 +457,422 @@
       }
     ],
     "mappingNotes": "Bilibili P2 标示 3396 秒，本地同名分 P 时长 3395.167 秒。"
+  },
+  "BV1Z7ae66Esb_P01_20260927_200040.md": {
+    "id": "bv1z7ae66esb-p1",
+    "title": "BV1Z7ae66Esb_P01_20260927_200040",
+    "date": "2026-09-27",
+    "bvid": "BV1Z7ae66Esb",
+    "duration": 19001,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 19001,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1bfuL6nEhn_P01_20260808_202642.md": {
+    "id": "bv1bful6nehn-p1",
+    "title": "BV1bfuL6nEhn_P01_20260808_202642",
+    "date": "2026-08-08",
+    "bvid": "BV1bfuL6nEhn",
+    "duration": 16906,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 16906,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1dkr9BmEhb_P01_20260117_201353.md": {
+    "id": "bv1dkr9bmehb-p1",
+    "title": "BV1dkr9BmEhb_P01_20260117_201353",
+    "date": "2026-01-17",
+    "bvid": "BV1dkr9BmEhb",
+    "duration": 17183,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 17183,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1gH6QBhEmA_P01_20260110_202721.md": {
+    "id": "bv1gh6qbhema-p1",
+    "title": "【泛式/录播】84%观众觉得主播更涩",
+    "date": "2026-01-10",
+    "bvid": "BV1gH6QBhEmA",
+    "duration": 15911,
+    "status": "reviewed",
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 15911,
+        "offset": 0,
+        "cid": 35309094564
+      }
+    ],
+    "mappingNotes": "Bilibili P1 标示 15911 秒，本地同名分 P 时长 15910.749 秒。"
+  },
+  "BV1gajx6NERw_P01_20260620_203411.md": {
+    "id": "bv1gajx6nerw-p1",
+    "title": "BV1gajx6NERw_P01_20260620_203411",
+    "date": "2026-06-20",
+    "bvid": "BV1gajx6NERw",
+    "duration": 18570,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 18570,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1hZAvz3EKz_P01_原.md": {
+    "id": "bv1hzavz3ekz-p1",
+    "title": "BV1hZAvz3EKz_P01_原",
+    "date": null,
+    "bvid": "BV1hZAvz3EKz",
+    "duration": 15762,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 15762,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1iepj6aExR_P01_20261010_203830.md": {
+    "id": "bv1iepj6aexr-p1",
+    "title": "BV1iepj6aExR_P01_20261010_203830",
+    "date": "2026-10-10",
+    "bvid": "BV1iepj6aExR",
+    "duration": 16915,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 16915,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1ifyGz4EyC_P01_20261121_221340.md": {
+    "id": "bv1ifygz4eyc-p1",
+    "title": "【泛式/录播】我是这个直播间的女主角，应该是……",
+    "date": "2026-11-21",
+    "bvid": "BV1ifyGz4EyC",
+    "duration": 6296,
+    "status": "reviewed",
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 6296,
+        "offset": 0,
+        "cid": 43822419843
+      }
+    ],
+    "mappingNotes": "Bilibili P1 标示 6296 秒，本地同名分 P 时长 6295.150 秒。"
+  },
+  "BV1jWVu6RERF_P01_20260529_195937.md": {
+    "id": "bv1jwvu6rerf-p1",
+    "title": "BV1jWVu6RERF_P01_20260529_195937",
+    "date": "2026-05-29",
+    "bvid": "BV1jWVu6RERF",
+    "duration": 18113,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 18113,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1jkZoBPE8C_P01_原画完整版.md": {
+    "id": "bv1jkzobpe8c-p1",
+    "title": "BV1jkZoBPE8C_P01_原画完整版",
+    "date": null,
+    "bvid": "BV1jkZoBPE8C",
+    "duration": 15981,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 15981,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1jmEn6iEkk_P01_20260606_202232.md": {
+    "id": "bv1jmen6iekk-p1",
+    "title": "BV1jmEn6iEkk_P01_20260606_202232",
+    "date": "2026-06-06",
+    "bvid": "BV1jmEn6iEkk",
+    "duration": 16570,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 16570,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1kV4x6CE7f_P01_【泛式_录播】想超杂谈回被结果了.md": {
+    "id": "bv1kv4x6ce7f-p1",
+    "title": "BV1kV4x6CE7f_P01_【泛式_录播】想超杂谈回被结果了",
+    "date": null,
+    "bvid": "BV1kV4x6CE7f",
+    "duration": 18101,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 18101,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1ox9dBnER1_P01_20260502_202144.md": {
+    "id": "bv1ox9dbner1-p1",
+    "title": "【泛式/录播】同龄人：看录播。我：看直播。就很... · P1",
+    "date": "2026-05-02",
+    "bvid": "BV1ox9dBnER1",
+    "duration": 17739,
+    "status": "reviewed",
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 17739,
+        "offset": 0,
+        "cid": 38050990182
+      }
+    ],
+    "mappingNotes": "Bilibili P1 标示 17739 秒，本地同名分 P 时长 17738.500 秒。"
+  },
+  "BV1p81gzaE1z_P01_20261128_201345.md": {
+    "id": "bv1p81gzae1z-p1",
+    "title": "BV1p81gzaE1z_P01_20261128_201345",
+    "date": "2026-11-28",
+    "bvid": "BV1p81gzaE1z",
+    "duration": 16770,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 16770,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1p81gzaE1z_P03_彩蛋.md": {
+    "id": "bv1p81gzae1z-p3",
+    "title": "【泛式/录播】直播间里来了个赛博坦人 · P3 彩蛋",
+    "date": "2026-11-28",
+    "bvid": "BV1p81gzaE1z",
+    "duration": 571,
+    "status": "reviewed",
+    "topics": [],
+    "parts": [
+      {
+        "p": 3,
+        "from": 0,
+        "to": 571,
+        "offset": 0,
+        "cid": 44007033762
+      }
+    ],
+    "mappingNotes": "Bilibili P3 标示 571 秒，本地同名分 P 时长 570.944 秒。"
+  },
+  "BV1pnRRBfEua_P01_20260509_202149.md": {
+    "id": "bv1pnrrbfeua-p1",
+    "title": "BV1pnRRBfEua_P01_20260509_202149",
+    "date": "2026-05-09",
+    "bvid": "BV1pnRRBfEua",
+    "duration": 17004,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 17004,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1rLNG6JE9G_P01_20260711_202619.md": {
+    "id": "bv1rlng6je9g-p1",
+    "title": "BV1rLNG6JE9G_P01_20260711_202619",
+    "date": "2026-07-11",
+    "bvid": "BV1rLNG6JE9G",
+    "duration": 17327,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 17327,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1sZz2BqENu_P01_20260124_202709.md": {
+    "id": "bv1szz2bqenu-p1",
+    "title": "BV1sZz2BqENu_P01_20260124_202709",
+    "date": "2026-01-24",
+    "bvid": "BV1sZz2BqENu",
+    "duration": 16259,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 16259,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1tUTK6JEKi_P01_628.md": {
+    "id": "bv1tutk6jeki-p1",
+    "title": "BV1tUTK6JEKi_P01_628",
+    "date": null,
+    "bvid": "BV1tUTK6JEKi",
+    "duration": 15230,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 15230,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1v6MN6fE3f_P01_20260704_200714.md": {
+    "id": "bv1v6mn6fe3f-p1",
+    "title": "BV1v6MN6fE3f_P01_20260704_200714",
+    "date": "2026-07-04",
+    "bvid": "BV1v6MN6fE3f",
+    "duration": 11397,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 11397,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1wuHi6bEBe_P01_20261003_200216.md": {
+    "id": "bv1wuhi6bebe-p1",
+    "title": "BV1wuHi6bEBe_P01_20261003_200216",
+    "date": "2026-10-03",
+    "bvid": "BV1wuHi6bEBe",
+    "duration": 12336,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 12336,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1xgwazXEZj_P01_20260314_201450.md": {
+    "id": "bv1xgwazxezj-p1",
+    "title": "BV1xgwazXEZj_P01_20260314_201450",
+    "date": "2026-03-14",
+    "bvid": "BV1xgwazXEZj",
+    "duration": 16601,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 16601,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1y5NTz9Eh1_P01_20260307_202240.md": {
+    "id": "bv1y5ntz9eh1-p1",
+    "title": "BV1y5NTz9Eh1_P01_20260307_202240",
+    "date": "2026-03-07",
+    "bvid": "BV1y5NTz9Eh1",
+    "duration": 16199,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 16199,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
+  },
+  "BV1zKHu61E6c_P01_20261024_200610.md": {
+    "id": "bv1zkhu61e6c-p1",
+    "title": "BV1zKHu61E6c_P01_20261024_200610",
+    "date": "2026-10-24",
+    "bvid": "BV1zKHu61E6c",
+    "duration": 16002,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 16002,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
   },
   "BV1zdnT66ETX_P01_【10月17日】P1.md": {
     "id": "bv1zdnt66etx-p1",
@@ -231,5 +911,22 @@
       }
     ],
     "mappingNotes": "Bilibili P2 标示 13177 秒，本地同名分 P 时长 13176.033 秒。"
+  },
+  "BV1zydxBCEsg_P01_20260418_202916.md": {
+    "id": "bv1zydxbcesg-p1",
+    "title": "BV1zydxBCEsg_P01_20260418_202916",
+    "date": "2026-04-18",
+    "bvid": "BV1zydxBCEsg",
+    "duration": 17824,
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 17824,
+        "offset": 0
+      }
+    ],
+    "status": "ai-reviewed"
   }
 }
