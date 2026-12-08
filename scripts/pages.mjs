@@ -82,11 +82,9 @@ ${catalog.slice(0, 5).map(card).join('') || '<p>暂无已复核录播。</p>'}
 }
 
 export function archive(catalog, data) {
-  const topics = Array.from(new Set(catalog.flatMap(r => r.topics))).sort((a, b) => a.localeCompare(b, 'zh'));
   return shell('录播档案', 'archive', `<div class="page-heading"><h1>录播档案</h1><p>浏览已完成复核的直播录播与完整文字稿。</p></div>
 <form id="archive-filters" class="archive-filters"><label>标题<input name="title" type="search" placeholder="搜索录播标题"></label>
 <details class="filters"><summary>进一步筛选</summary><div class="filter-grid">
-<label>话题<select name="topic"><option value="">全部话题</option>${topics.map(t => `<option>${escape(t)}</option>`).join('')}</select></label>
 <label>直播日期起<input name="dateFrom" type="date"></label>
 <label>直播日期止<input name="dateTo" type="date"></label>
 <label>日期顺序<select name="order"><option value="new">由新到旧</option><option value="old">由旧到新</option></select></label>
