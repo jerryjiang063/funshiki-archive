@@ -22,5 +22,214 @@
       }
     ],
     "mappingNotes": "原视频为单 P，时长 21422 秒。本地 MP4 时长 21421.504 秒。已抽查 207、426、8973、21377 秒的线上与本地画面，未见需要修正的偏移。"
+  },
+  "BV11kDgBwEWj_P01_20260404_200851.md": {
+    "id": "bv11kdgbwewj-p1",
+    "title": "【泛式/录播】羊尾憲輔嘻嘻 · P1",
+    "date": "2026-04-04",
+    "bvid": "BV11kDgBwEWj",
+    "duration": 8501,
+    "status": "reviewed",
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 8501,
+        "offset": 0,
+        "cid": 37245223026
+      }
+    ],
+    "mappingNotes": "Bilibili P1 标示 8501 秒，本地同名分 P 时长 8500.033 秒。"
+  },
+  "BV11kDgBwEWj_P02_20260404_223040.md": {
+    "id": "bv11kdgbwewj-p2",
+    "title": "【泛式/录播】羊尾憲輔嘻嘻 · P2",
+    "date": "2026-04-04",
+    "bvid": "BV11kDgBwEWj",
+    "duration": 5110,
+    "status": "reviewed",
+    "topics": [],
+    "parts": [
+      {
+        "p": 2,
+        "from": 0,
+        "to": 5110,
+        "offset": 0,
+        "cid": 37245222978
+      }
+    ],
+    "mappingNotes": "Bilibili P2 标示 5110 秒，本地同名分 P 时长 5109.411 秒。"
+  },
+  "BV1Dmea6FEbv_P01_20260919_201448.md": {
+    "id": "bv1dmea6febv-p1",
+    "title": "【泛式/录播】这梗太土了，我不玩了 · P1",
+    "date": "2026-09-19",
+    "bvid": "BV1Dmea6FEbv",
+    "duration": 2069,
+    "status": "reviewed",
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 2069,
+        "offset": 0,
+        "cid": 42038134604
+      }
+    ],
+    "mappingNotes": "Bilibili P1 标示 2069 秒，本地同名分 P 时长 2068.833 秒。"
+  },
+  "BV1gH6QBhEmA_P01_20260110_202721.md": {
+    "id": "bv1gh6qbhema-p1",
+    "title": "【泛式/录播】84%观众觉得主播更涩",
+    "date": "2026-01-10",
+    "bvid": "BV1gH6QBhEmA",
+    "duration": 15911,
+    "status": "reviewed",
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 15911,
+        "offset": 0,
+        "cid": 35309094564
+      }
+    ],
+    "mappingNotes": "Bilibili P1 标示 15911 秒，本地同名分 P 时长 15910.749 秒。"
+  },
+  "BV1ifyGz4EyC_P01_20261121_221340.md": {
+    "id": "bv1ifygz4eyc-p1",
+    "title": "【泛式/录播】我是这个直播间的女主角，应该是……",
+    "date": "2026-11-21",
+    "bvid": "BV1ifyGz4EyC",
+    "duration": 6296,
+    "status": "reviewed",
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 6296,
+        "offset": 0,
+        "cid": 43822419843
+      }
+    ],
+    "mappingNotes": "Bilibili P1 标示 6296 秒，本地同名分 P 时长 6295.150 秒。"
+  },
+  "BV1ox9dBnER1_P01_20260502_202144.md": {
+    "id": "bv1ox9dbner1-p1",
+    "title": "【泛式/录播】同龄人：看录播。我：看直播。就很... · P1",
+    "date": "2026-05-02",
+    "bvid": "BV1ox9dBnER1",
+    "duration": 17739,
+    "status": "reviewed",
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 17739,
+        "offset": 0,
+        "cid": 38050990182
+      }
+    ],
+    "mappingNotes": "Bilibili P1 标示 17739 秒，本地同名分 P 时长 17738.500 秒。"
+  },
+  "BV1p81gzaE1z_P03_彩蛋.md": {
+    "id": "bv1p81gzae1z-p3",
+    "title": "【泛式/录播】直播间里来了个赛博坦人 · P3 彩蛋",
+    "date": "2026-11-28",
+    "bvid": "BV1p81gzaE1z",
+    "duration": 571,
+    "status": "reviewed",
+    "topics": [],
+    "parts": [
+      {
+        "p": 3,
+        "from": 0,
+        "to": 571,
+        "offset": 0,
+        "cid": 44007033762
+      }
+    ],
+    "mappingNotes": "Bilibili P3 标示 571 秒，本地同名分 P 时长 570.944 秒。"
+  },
+  "BV1XZYo6vEWn_P02_20260912_223913.md": {
+    "id": "bv1xzyo6vewn-p2",
+    "title": "【泛式/录播】一部番要经历三次死亡 · P2",
+    "date": "2026-09-12",
+    "bvid": "BV1XZYo6vEWn",
+    "duration": 8027,
+    "status": "reviewed",
+    "topics": [],
+    "parts": [
+      {
+        "p": 2,
+        "from": 0,
+        "to": 8027,
+        "offset": 0,
+        "cid": 41835824065
+      }
+    ],
+    "mappingNotes": "Bilibili P2 标示 8027 秒，本地同名分 P 时长 8026.732 秒。"
+  },
+  "BV1Yb3S6dEs9_P02_20260802_001139-弹幕版.md": {
+    "id": "bv1yb3s6des9-p2",
+    "title": "【泛式/录播】《全缺。》 · P2",
+    "date": "2026-08-01",
+    "bvid": "BV1Yb3S6dEs9",
+    "duration": 3396,
+    "status": "reviewed",
+    "topics": [],
+    "parts": [
+      {
+        "p": 2,
+        "from": 0,
+        "to": 3396,
+        "offset": 0,
+        "cid": 40513833939
+      }
+    ],
+    "mappingNotes": "Bilibili P2 标示 3396 秒，本地同名分 P 时长 3395.167 秒。"
+  },
+  "BV1zdnT66ETX_P01_【10月17日】P1.md": {
+    "id": "bv1zdnt66etx-p1",
+    "title": "【泛式/录播】这根本不是人能碰的杂谈回 · P1",
+    "date": "2026-10-17",
+    "bvid": "BV1zdnT66ETX",
+    "duration": 3613,
+    "status": "reviewed",
+    "topics": [],
+    "parts": [
+      {
+        "p": 1,
+        "from": 0,
+        "to": 3613,
+        "offset": 0,
+        "cid": 42835119439
+      }
+    ],
+    "mappingNotes": "Bilibili P1 标示 3613 秒，本地同名分 P 时长 3612.010 秒。"
+  },
+  "BV1zdnT66ETX_P02_【10月17日】P2.md": {
+    "id": "bv1zdnt66etx-p2",
+    "title": "【泛式/录播】这根本不是人能碰的杂谈回 · P2",
+    "date": "2026-10-17",
+    "bvid": "BV1zdnT66ETX",
+    "duration": 13177,
+    "status": "reviewed",
+    "topics": [],
+    "parts": [
+      {
+        "p": 2,
+        "from": 0,
+        "to": 13177,
+        "offset": 0,
+        "cid": 42835182600
+      }
+    ],
+    "mappingNotes": "Bilibili P2 标示 13177 秒，本地同名分 P 时长 13176.033 秒。"
   }
 }

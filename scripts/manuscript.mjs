@@ -20,8 +20,10 @@ export function parseManuscript(timed, duration, file) {
   const chapters = [];
   const rows = [];
   const locations = [];
+  const blocks = timed.trim().split(/\n[\t ]*\n+/);
+  if (!blocks.some(block => block.startsWith('## '))) chapters.push({title: '全文', row: 0});
   let offset = 0;
-  for (const block of timed.trim().split(/\n[\t ]*\n+/)) {
+  for (const block of blocks) {
     const first = timed.indexOf(block, offset);
     offset = first + block.length;
     if (/^# /.test(block)) continue;

@@ -156,7 +156,11 @@ test('纠错只合并通过的台词，保留两个 Final 版本的时间和其�
     return result.stdout;
   };
   try {
-    await Promise.all(['scripts', 'src', 'recordings.json'].map(dir => cp(dir, join(work, dir), {recursive: true})));
+    const registered = await json('recordings.json');
+    await Promise.all([
+      ...['scripts', 'src'].map(dir => cp(dir, join(work, dir), {recursive: true})),
+      writeFile(join(work, 'recordings.json'), JSON.stringify({[fixture.file]: registered[fixture.file]}))
+    ]);
     await Promise.all(['有时间轴', '无时间轴'].map(dir => mkdir(join(final, dir), {recursive: true})));
     await Promise.all([[timed, beforeTimed], [plain, beforePlain], [input, JSON.stringify({version: 1, reviews})]]
       .map(([path, body]) => writeFile(path, body)));

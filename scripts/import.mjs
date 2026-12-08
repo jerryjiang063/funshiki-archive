@@ -37,7 +37,9 @@ for (const {file, record} of promised) {
   });
   if (existing?.hash === hash) continue;
   const {chapters, rows} = parseManuscript(timed, record.duration, file);
-  const videoUrl = 'https://www.bilibili.com/video/' + record.bvid + '/';
+  const source = new URL('https://www.bilibili.com/video/' + record.bvid + '/');
+  if (record.parts.length === 1 && record.parts[0].p > 1) source.searchParams.set('p', record.parts[0].p);
+  const videoUrl = source.href;
   const words = rows.reduce((sum, row) => sum + Array.from(row.text.matchAll(/[\p{L}\p{N}]/gu)).length, 0);
   prepared.push({target, data: {...record, videoUrl, file, hash, words, chapters, rows, timed, plain}});
 }
