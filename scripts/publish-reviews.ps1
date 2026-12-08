@@ -8,7 +8,7 @@ function Invoke-Checked([string]$Program, [string[]]$Arguments) {
 # This checkout is reserved for generated publication snapshots.
 Invoke-Checked git @('pull','--ff-only','origin','main')
 Invoke-Checked node @('scripts/sync-review.mjs',$ModelRoot)
-Invoke-Checked git @('add','--','recordings.json','corpus')
+Invoke-Checked git @('add','--','recordings.json','publisher-titles.json','corpus')
 & git diff --cached --quiet
 if ($LASTEXITCODE -eq 1) {
     Invoke-Checked node @('scripts/build.mjs')

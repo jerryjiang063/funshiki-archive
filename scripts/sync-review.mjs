@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process';
 import {readFile, readdir, mkdir, writeFile, rename} from 'node:fs/promises';
 import {join, resolve, basename} from 'node:path';
 import {manuscriptVersion, parseManuscript, readManuscript, stamp} from './manuscript.mjs';
@@ -7,6 +8,21 @@ const json = async path => JSON.parse(await readFile(path, 'utf8'));
 const optional = path => json(path).catch(e => { if (e.code !== 'ENOENT') throw e; });
 const registry = await json('recordings.json');
 const published = {};
+const titles = await json('publisher-titles.json');
+let newTitles = false;
+function displayTitle(record) {
+  if (!titles[record.bvid]) {
+    titles[record.bvid] = JSON.parse(execFileSync('python', ['scripts/bilibili-metadata.py',record.bvid,root], {encoding:'utf8'}));
+    newTitles = true;
+  }
+  const {title,pages} = titles[record.bvid];
+  const number = record.parts[0]?.p;
+  const part = pages.find(page => page.p === number);
+  if (!part || !title?.trim()) throw Error('缺少已核实的视频或分 P 标题 ' + record.bvid);
+  if (pages.length === 1) return title;
+  const descriptive = part.name && !/^20\d{6}_\d{6}/.test(part.name) && !/^【\d+月\d+日】P\d+$/i.test(part.name);
+  return title + ' · P' + number + (descriptive ? ' ' + part.name : '');
+}
 const local = join(root, 'local_review');
 const read = async path => (await readFile(path, 'utf8')).replace(/^\uFEFF/, '').replaceAll('\r\n','\n');
 async function save(path, data) {
@@ -18,7 +34,7 @@ async function publish(file, metadata, results, draft) {
   const delivery = await optional(join(results, 'delivery_status.json'));
   const remaining = await optional(join(results, 'needs_recheck.json'));
   const confirmed = delivery?.status === 'confirmed' && delivery.unresolved?.length === 0 && remaining?.length === 0;
-  const record = {...metadata, status:confirmed ? 'reviewed' : 'ai-reviewed'};
+  const record = {...metadata, title:displayTitle(metadata), status:confirmed ? 'reviewed' : 'ai-reviewed'};
   let manuscript;
   if (confirmed) manuscript = await readManuscript(join(root,'Final'),file);
   else {
@@ -64,9 +80,10 @@ for (const episode of (await readdir(join(root,'outputs'))).sort()) {
   const [,bvid,part] = /^(BV[\da-z]{10})_P(\d+)/i.exec(stem);
   const duration = Math.ceil(source.media.duration_ms/1000);
   const date = stem.match(/_(20\d\d)(\d\d)(\d\d)_/);
-  const record = registry[file] || {id:bvid.toLowerCase()+'-p'+Number(part),title:stem,
+  const record = registry[file] || {id:bvid.toLowerCase()+'-p'+Number(part),
     date:date ? date.slice(1).join('-') : null,bvid,duration,topics:[],parts:[{p:Number(part),from:0,to:duration,offset:0}]};
   await publish(file,record,join(local,'batch_results',episode),draft);
 }
+if (newTitles) await save('publisher-titles.json',JSON.stringify(titles,null,2)+'\n');
 await save('recordings.json',JSON.stringify(published,null,2)+'\n');
 console.log(Object.keys(published).length+' 期');

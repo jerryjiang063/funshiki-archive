@@ -7,10 +7,12 @@ export const escape = value => String(value).replace(/[&<>"']/g, char => ({
 
 const magnifier = '<span class="magnifier" aria-hidden="true"></span>';
 const reviewRecruitment = `<dialog id="review-recruitment" aria-labelledby="review-recruitment-title">
-<header><h2 id="review-recruitment-title">招募语音核实小伙伴</h2><form method="dialog"><button type="submit" aria-label="关闭招募公告" autofocus>×</button></form></header>
-<p>这轮要整理的录播比较多，AI 语音识别偶尔会听错人名、作品名等专有名词。泛式档案正在招募语音核实小伙伴，想请大家帮忙回听有疑问的片段，确认原话。</p>
-<p>如果你有兴趣，或者有空想帮忙听几段，欢迎发邮件联系 <a href="mailto:fanshidegou@outlook.com">fanshidegou@outlook.com</a>。</p>
-<p>十分感谢你为泛式档案所作的贡献！</p>
+<header><h2 id="review-recruitment-title">人工复核志愿者招募</h2><form method="dialog"><button type="submit" aria-label="关闭招募公告" autofocus>×</button></form></header>
+<p>泛式档案正在招募语音核实小伙伴，想请大家帮忙回听有疑问的片段，确认原话。AI 语音识别偶尔会听错人名、作品名等专有名词。如果你对本项目感兴趣，或者有空帮忙听校几条字幕，欢迎进入以下人工审核网站，协助我们完善泛式语料库。</p>
+<p><a href="https://review.spyccb.top/">进入人工审核网站</a></p>
+<p>如果你希望出现在网站未来的致谢名单中，可以在进入审核网站时填写你的昵称。我们将记录你的贡献，并在致谢名单中向你表示感谢。</p>
+<p>如果有任何问题，欢迎通过电子邮件与我联系：<a href="mailto:fanshidegou@outlook.com">fanshidegou@outlook.com</a>。</p>
+<p>十分感谢你为泛式语料库的建设与完善所做出的贡献！</p>
 <img src="/visuals/review-recruitment.png" width="300" height="300" alt="贴贴表情包">
 </dialog>`;
 function shell(title, page, main, data, episode = '', manuscript = '') {
