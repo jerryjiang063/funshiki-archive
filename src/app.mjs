@@ -72,23 +72,81 @@ if (page === 'archive') {
   const form = $('#archive-filters');
   const list = $('#archive-list');
   const cards = [...list.children];
+  const status = $('#archive-status');
+  const navigation = $('#archive-pages');
+  let matches = cards;
+  let pageSize = 10;
+
+  function renderPage(number = 1) {
+    const total = matches.length;
+    const last = Math.max(1, Math.ceil(total / pageSize));
+    const current = Math.max(1, Math.min(last, number));
+    const start = (current - 1) * pageSize;
+    const end = Math.min(start + pageSize, total);
+    list.replaceChildren(...matches.slice(start, end));
+    status.textContent = total ? '共 ' + total + ' 期录播' : '没有符合筛选条件的录播。';
+    navigation.hidden = last === 1;
+    navigation.replaceChildren();
+    if (last === 1) return;
+    status.textContent += ' · 显示第 ' + (start + 1) + '–' + end + ' 条';
+
+    function goTo(target) {
+      renderPage(target);
+      status.focus({preventScroll: true});
+      status.scrollIntoView({block: 'start'});
+    }
+    function pageButton(label, target, disabled = false) {
+      const button = element('button', label, {type: 'button'});
+      if (typeof label === 'number') {
+        button.setAttribute('aria-label', '第 ' + target + ' 页');
+        if (target === current) button.setAttribute('aria-current', 'page');
+      }
+      button.disabled = disabled;
+      button.onclick = () => goTo(target);
+      return button;
+    }
+
+    const firstMiddle = last <= 7 ? 2 : Math.max(2, Math.min(current - 1, last - 3));
+    const lastMiddle = last <= 7 ? last - 1 : firstMiddle + 2;
+    navigation.append(pageButton('上一页', current - 1, current === 1), pageButton(1, 1));
+    if (firstMiddle > 2) navigation.append(element('span', '…'));
+    for (let n = firstMiddle; n <= lastMiddle; n++) navigation.append(pageButton(n, n));
+    if (lastMiddle < last - 1) navigation.append(element('span', '…'));
+    navigation.append(pageButton(last, last), pageButton('下一页', current + 1, current === last));
+
+    const jump = element('form');
+    const input = element('input', null, {
+      type: 'number', min: '1', max: String(last), step: '1', value: String(current), 'aria-label': '跳转页码', required: ''
+    });
+    jump.append(input, element('button', '跳转', {type: 'submit'}));
+    jump.addEventListener('submit', event => {
+      event.preventDefault();
+      goTo(input.valueAsNumber);
+    });
+    navigation.append(jump);
+  }
+
   function filter() {
-    const {title, topic, order} = Object.fromEntries(new FormData(form));
-    let count = 0;
+    const {title, topic, order, dateFrom, dateTo, pageSize: size} = Object.fromEntries(new FormData(form));
+    const query = normalize(title);
     const direction = order === 'old' ? 1 : -1;
-    for (const card of cards.sort((a, b) => {
+    matches = cards.filter(({dataset: {title: name, topics, date}}) =>
+      normalize(name).includes(query) && (!topic || topics.split('|').includes(topic)) &&
+      (!dateFrom || date >= dateFrom) && (!dateTo || (date && date <= dateTo))
+    ).sort((a, b) => {
       if (!a.dataset.date || !b.dataset.date) return Number(Boolean(b.dataset.date)) - Number(Boolean(a.dataset.date));
       return direction * a.dataset.date.localeCompare(b.dataset.date);
-    })) {
-      const {title: name, topics} = card.dataset;
-      card.hidden = !normalize(name).includes(normalize(title)) || (topic !== '' && !topics.split('|').includes(topic));
-      if (!card.hidden) count++;
-      list.append(card);
+    });
+    pageSize = size === 'all' ? Math.max(1, matches.length) : Number(size);
+    renderPage();
+    if (dateFrom && dateTo && dateFrom > dateTo) {
+      status.textContent = '直播日期起不能晚于直播日期止。';
     }
-    $('#archive-status').textContent = count + ' 期录播';
   }
   form.addEventListener('input', filter);
   form.addEventListener('submit', event => { event.preventDefault(); filter(); });
+  $('#archive-clear').addEventListener('click', () => { form.reset(); filter(); });
+  filter();
 }
 
 function highlight(rows, term) {

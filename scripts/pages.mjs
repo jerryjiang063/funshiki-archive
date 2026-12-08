@@ -51,7 +51,7 @@ ${scoped ? '' : `<label>录播<select name="episode"><option value="">全部录�
 <label>匹配范围<select name="mode"><option value="partial">完整和部分匹配</option><option value="exact">仅完整匹配</option></select></label>
 <label>排序<select name="sort"><option value="relevance">完整匹配优先</option><option value="new">直播日期由新到旧</option><option value="old">直播日期由旧到新</option></select></label>
 </div></details></form><p id="search-status" role="status" aria-live="polite"></p>
-<div id="results"></div><nav id="pages" aria-label="搜索结果分页" hidden></nav></section>`;
+<div id="results"></div><nav id="pages" class="pagination" aria-label="搜索结果分页" hidden></nav></section>`;
 }
 
 const metadata = r => `<span>${r.date ?? '日期未知'}</span><span>${timeString(r.duration)}</span><span>${r.words.toLocaleString('zh-CN')} 字</span>`;
@@ -85,9 +85,16 @@ export function archive(catalog, data) {
   const topics = Array.from(new Set(catalog.flatMap(r => r.topics))).sort((a, b) => a.localeCompare(b, 'zh'));
   return shell('录播档案', 'archive', `<div class="page-heading"><h1>录播档案</h1><p>浏览已完成复核的直播录播与完整文字稿。</p></div>
 <form id="archive-filters" class="archive-filters"><label>标题<input name="title" type="search" placeholder="搜索录播标题"></label>
+<details class="filters"><summary>进一步筛选</summary><div class="filter-grid">
 <label>话题<select name="topic"><option value="">全部话题</option>${topics.map(t => `<option>${escape(t)}</option>`).join('')}</select></label>
-<label>日期顺序<select name="order"><option value="new">由新到旧</option><option value="old">由旧到新</option></select></label></form>
-<p id="archive-status" role="status">${catalog.length} 期录播</p><div id="archive-list">${catalog.map(card).join('')}</div>`, data);
+<label>直播日期起<input name="dateFrom" type="date"></label>
+<label>直播日期止<input name="dateTo" type="date"></label>
+<label>日期顺序<select name="order"><option value="new">由新到旧</option><option value="old">由旧到新</option></select></label>
+<label>每页显示<select name="pageSize">${[10, 20, 30, 40, 50].map(size => `<option value="${size}">${size} 条</option>`).join('')}<option value="all">全部显示</option></select></label>
+<button id="archive-clear" type="button">清除筛选</button>
+</div></details></form>
+<p id="archive-status" role="status" tabindex="-1">${catalog.length} 期录播</p><div id="archive-list">${catalog.map(card).join('')}</div>
+<nav id="archive-pages" class="pagination" aria-label="录播档案分页" hidden></nav>`, data);
 }
 
 const external = 'target="_blank" rel="noopener"';
