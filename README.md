@@ -110,3 +110,11 @@ npx --yes --package @playwright/cli playwright-cli -s=archive run-code --filenam
 - 实际播放器在 00:03:27、00:07:06、02:29:33、05:56:17 停在目标秒数并保持暂停。手动从 00:07:06 开始播放，时间随后前进。相同四个时间点的本地和线上画面对应。点击 00:03:27 的备用链接，Bilibili 原视频也报告到达目标秒数。
 - 以首期索引重复扩展至约 184 小时、25,296 段做隔离负载测试。「京吹」共返回 1,457 段，每页仍为 20 条。该次查询读取一个分片，gzip 约 36 KB；计时与数据量仅用于说明该样本的本地测试。
 - Netlify CLI 离线生产构建、本地预览和正式站点均已验证。生产站点的版本化索引与下载文件启用了长期缓存。
+
+## 开源许可与社区 / License and community
+
+本项目自有的软件源代码及技术文档采用 [MIT License](LICENSE)。直播录像、录播文稿、语料数据、第三方图片及角色形象等内容不包含在此许可中，相关权利仍归各自权利人所有。本项目为非商业、非官方粉丝项目，欢迎参与软件开发及纠错，并请遵守 [Code of Conduct](CODE_OF_CONDUCT.md)。
+
+Original software and technical documentation owned by the maintainers are licensed under MIT. Livestream recordings, transcripts, corpus data, images and other third-party content are excluded. All contributors are welcome and should follow our Code of Conduct.
+
+This site is powered by [Netlify](https://www.netlify.com/).
