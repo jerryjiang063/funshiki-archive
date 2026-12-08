@@ -314,7 +314,7 @@ if (page === 'episode') {
     try {
       const record = (await catalog()).find(r => r.id === recording);
       const last = Math.max(requested, Math.min(getIndex(through), requested + 50));
-      const rows = await getRows(record.id, record.count, requested - 1, id ? last + 1 : 0);
+      const rows = await getRows(record.id, record.count, requested - 2, id ? requested + 7 : 0);
       if (token !== selection || !dialog.open) return;
       const selected = id ? rows.find(row => row.id === id) : null;
       const start = selected?.start ?? 0;
@@ -342,6 +342,22 @@ if (page === 'episode') {
         const item = element('div');
         item.append(paragraph, correctionControl(record, row));
         context.append(item);
+      }
+      if (id) {
+        const footer = element('footer');
+        const fullText = element('button', '查看完整正文', {type: 'button'});
+        fullText.addEventListener('click', () => {
+          const url = new URL(location.href);
+          url.searchParams.delete('at');
+          url.searchParams.delete('end');
+          url.hash = id;
+          history.replaceState(null, '', url);
+          $('#jump-text').click();
+        });
+        footer.append(element('strong', '更多内容请至详情页查看。'), fullText);
+        context.append(footer);
+        const current = context.querySelector('.current-quote');
+        if (current) context.scrollTop += current.getBoundingClientRect().top - context.getBoundingClientRect().top;
       }
     } catch (error) {
       if (token === selection) $('#player-note').textContent = error.message;
