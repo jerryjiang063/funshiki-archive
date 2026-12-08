@@ -7,7 +7,7 @@ export const escape = value => String(value).replace(/[&<>"']/g, char => ({
 
 const magnifier = '<span class="magnifier" aria-hidden="true"></span>';
 const reviewRecruitment = `<dialog id="review-recruitment" aria-labelledby="review-recruitment-title">
-<header><h2 id="review-recruitment-title">现周目语音核实小帮手招募</h2><form method="dialog"><button type="submit" aria-label="关闭招募公告" autofocus>×</button></form></header>
+<header><h2 id="review-recruitment-title">招募语音核实小帮手</h2><form method="dialog"><button type="submit" aria-label="关闭招募公告" autofocus>×</button></form></header>
 <p>这轮要整理的录播比较多，AI 语音识别偶尔会听错人名、作品名等专有名词。泛式档案正在招募语音核实小帮手，想请大家帮忙回听有疑问的片段，确认原话。</p>
 <p>如果你有兴趣，或者有空想帮忙听几段，欢迎发邮件联系 <a href="mailto:fanshidegou@outlook.com">fanshidegou@outlook.com</a>。</p>
 <p>十分感谢你为泛式档案所作的贡献！</p>
